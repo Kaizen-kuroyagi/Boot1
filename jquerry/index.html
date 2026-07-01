@@ -21,7 +21,96 @@
         <h2 id="heading2">NACIT 2</h2>
         <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quo minima sint eius sit ullam deleniti incidunt
             atque beatae iusto. Doloribus praesentium, veniam molestiae minima eos corporis nisi ex? Ipsa, non! </p>
-    </div>      
+        <ul id="mylist">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JAVASCRIPT</li>
+            <li>JQUERY</li>
+            <li>BOOTSTRAP</li>
+            <li>PHP</li>
+        </ul>
+        <input type="button" value="button1"><br><br>
+        <input type="submit" value="button2"><br>
+
+        <!--Events-->
+        <h3>Mouse Events</h3>
+        <button id="btn1">Button1</Button>
+        <button id="btn2">Hide Content</Button>
+        <button id="btn3">Show Content</Button>
+        <button id="btn4">Toggle</Button>
+        <button id="btn5">Double Click</Button>
+        <button id="btn6">Hover</Button>
+        <p class="para1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo quidem et non cumque dolorem
+            molestiae voluptatum similique, perferendis facere distinctio porro vero quisquam quae reprehenderit, sed
+            quos, sunt itaque nostrum?.
+        </p>
+        <!--Effects and Animations-->
+        <h3>Effects and Animations</h3>
+        <div id="box1">
+            <button id="btn7">Fade In</Button>
+            <button id="btn8">Fade Out</Button>
+            <button id="btn9">Fade Toggle</Button>
+            <button id="btn10">Slide Up</Button>
+            <button id="btn11">Slide Down</Button>
+            <button id="btn12">Slide Toggle</Button>
+            <img src="Images/img1.jpeg" alt="Effects" style="width: 100%; height: auto;">
+        </div>
+        
+    </div>
+    <script>
+        //$('h1').hide();
+        //$('h1#heading1').hide();
+        $('ul#mylist li:first').css('color', 'red');
+        $('ul#mylist li:last').css('color', 'blue');
+        $('ul#mylist li:even').css('background-color', 'lightgray');    
+        $('ul#mylist li:odd').css('background-color', 'lightgreen');
+        $('ul#mylist li').css('list-style-type', 'none');
+
+        //Events
+        $(document).ready(function () {
+            //First event
+            $('#btn1').click(function () {
+                alert('Button Clicked');
+            });
+            //Second Event
+            $('#btn2').click(function () {
+                $('.para1').hide();
+            });
+            $('#btn3').click(function () {
+                $('.para1').show();
+            });
+            $('#btn4').click(function () {
+                $('.para1').toggle();
+            });
+            $('#btn5').dblclick(function () {
+                alert('Double Clicked');
+            });
+            $('#btn6').hover(function () {
+                alert('Mouse Hovered');
+            });
+        });
+        //Animations
+        $(document).ready(function () {
+            $('#btn7').click(function () {
+                $('#box1 img').fadeIn();
+            });
+            $('#btn8').click(function () {
+                $('#box1 img').fadeOut();
+            });
+            $('#btn9').click(function () {
+                $('#box1 img').fadeToggle();
+            });
+            $('#btn10').click(function () {
+                $('#box1 img').slideUp();
+            });
+            $('#btn11').click(function () {
+                $('#box1 img').slideDown();
+            });
+            $('#btn12').click(function () {
+                $('#box1 img').slideToggle();
+            });
+        });
+    </script>
 </body>
 
 </html>
