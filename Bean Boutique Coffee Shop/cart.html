@@ -1,326 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shopping Cart — Bean Boutique</title>
-    <!-- Premium Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/src/index.css" />
-  </head>
-  <body class="bg-[#0a0a0a] text-[#e5e0d8] font-sans antialiased selection:bg-white/15 selection:text-white">
-    
-    <!-- Top Navigation Bar -->
-    <nav class="h-20 flex items-center justify-between px-8 border-b border-white/10 shrink-0 bg-[#0a0a0a] sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
-      <div class="flex items-center gap-12">
-        <a href="index.html" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-[#e5e0d8] text-[#0a0a0a] flex items-center justify-center shadow-md transition-transform group-hover:scale-105">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14Z"/><path d="M18 8h1a4 4 0 0 1 0 8h-1"/></svg>
-          </div>
-          <div>
-            <span class="font-serif text-lg font-bold tracking-tight text-[#e5e0d8] block">Bean Boutique</span>
-            <span class="text-[10px] font-mono tracking-widest text-[#e5e0d8]/40 block uppercase">Roastery & Labs</span>
-          </div>
-        </a>
-        <div class="hidden lg:flex gap-8 text-[11px] uppercase tracking-widest text-white/40 font-mono font-medium">
-          <a href="index.html" class="hover:text-white transition-colors">Home</a>
-          <a href="coffee.html" class="hover:text-white transition-colors">Coffee Blends</a>
-          <a href="gear.html" class="hover:text-white transition-colors">Brewing Gear</a>
-          <a href="workshops.html" class="hover:text-white transition-colors">Workshops</a>
-          <a href="subscriptions.html" class="hover:text-white transition-colors">Subscriptions</a>
-          <a href="privacy.html" class="hover:text-white transition-colors">Privacy Center</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Bean Boutique</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Bean Boutique</h1>
+                <p class="tagline">Specialty Coffee Roastery</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html">Coffee Blends</a></li>
+                <li><a href="gear.html">Brewing Gear</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+                <li><a href="subscriptions.html">Subscriptions</a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="cart.html" class="cart-link active">Cart</a></li>
+            </ul>
         </div>
-      </div>
-      <div class="flex items-center gap-6">
-        <div class="hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-tighter bg-white/5 px-3 py-1.5 border border-white/10 rounded-lg">
-          <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
-          Ethical Mode: Active
-        </div>
-        <a href="cart.html" class="relative p-2.5 rounded-full border border-[#e5e0d8]/80 bg-[#e5e0d8] text-black transition-colors flex items-center justify-center" id="cart-btn" title="View Shopping Cart">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span id="cart-badge" class="absolute -top-1 -right-1 bg-emerald-500 text-black text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center hidden">0</span>
-        </a>
-      </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      
-      <!-- Stage Header -->
-      <div class="mb-12">
-        <span class="text-[10px] uppercase tracking-[0.3em] text-white/40 block mb-2 font-mono">Secure Selection</span>
-        <h1 class="text-4xl font-serif font-light text-white tracking-tight">Your Shopping Basket</h1>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="cart-container">
-        
-        <!-- Left Panel: Cart items list -->
-        <div class="lg:col-span-2 space-y-4" id="cart-items-panel">
-          <!-- Items will be injected dynamically here -->
+    <!-- Modal Popup -->
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Welcome to Bean Boutique!</h2>
+            <p>Subscribe to our newsletter and get <strong>10% off</strong> your first purchase</p>
+            <form id="newsletterForm">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Claim Discount</button>
+            </form>
         </div>
-
-        <!-- Right Panel: Summary Box -->
-        <div class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl h-fit space-y-6" id="summary-panel">
-          <h2 class="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-6 font-mono text-center">Receipt Summary</h2>
-          
-          <div class="space-y-3 font-mono text-xs text-[#e5e0d8]/80 border-b border-white/5 pb-4">
-            <div class="flex justify-between">
-              <span class="text-white/40">Subtotal</span>
-              <span id="summary-subtotal">MK 0.00</span>
-            </div>
-            <div class="flex justify-between text-emerald-400 hidden" id="promo-row">
-              <span>Promo Discount (<span id="active-promo-code"></span>)</span>
-              <span id="summary-discount">-MK 0.00</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-white/40">Shipping</span>
-              <span class="text-emerald-500 font-bold">FREE</span>
-            </div>
-          </div>
-
-          <div class="flex justify-between items-end font-serif text-lg text-white pt-2">
-            <span>Total amount</span>
-            <span class="font-mono font-bold text-xl" id="summary-total">MK 0.00</span>
-          </div>
-
-          <!-- Promo Input -->
-          <div class="pt-4 border-t border-white/5">
-            <label class="block text-[10px] uppercase tracking-wider text-white/40 mb-2 font-mono">Have a Promo Code?</label>
-            <div class="flex gap-2">
-              <input type="text" id="promo-input" placeholder="E.g. SENSE10" class="w-full p-2.5 bg-[#121212] border border-white/10 text-xs rounded-lg text-white font-mono uppercase" />
-              <button onclick="applyPromoCode()" class="px-4 py-2.5 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-colors cursor-pointer rounded-lg">
-                Apply
-              </button>
-            </div>
-            <div id="promo-error" class="hidden text-rose-500 text-[10px] font-mono mt-1">Invalid promo code.</div>
-            <div id="promo-success" class="hidden text-emerald-400 text-[10px] font-mono mt-1">✓ Promo code successfully applied!</div>
-          </div>
-
-          <button onclick="openCheckoutModal()" class="w-full py-4 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[11px] uppercase tracking-widest font-bold transition-colors cursor-pointer rounded-xl">
-            Proceed To Checkout
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Empty Cart State (Hidden by default) -->
-      <div id="empty-state" class="hidden flex flex-col items-center justify-center text-center py-24 bg-[#0c0c0c] border border-white/5 rounded-2xl p-8 max-w-xl mx-auto">
-        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40 mb-6">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        </div>
-        <h3 class="text-2xl font-serif text-white mb-2">Your basket is empty</h3>
-        <p class="text-xs text-[#e5e0d8]/50 max-w-sm mb-8">
-          Meticulously sourcing, roasting, and shipping takes effort, but choosing your favorite coffee is easy. Explore our catalog of exquisite blends.
-        </p>
-        <a href="coffee.html" class="px-6 py-3 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[11px] uppercase tracking-widest font-bold transition-colors">
-          Browse Coffees
-        </a>
-      </div>
-
-    </main>
-
-    <!-- Checkout Modal Backdrop -->
-    <div id="checkout-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center hidden px-4">
-      <div class="bg-[#0c0c0c] border border-white/10 p-8 rounded-2xl max-w-md w-full relative animate-fade-in text-center space-y-6">
-        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div class="space-y-2">
-          <h3 class="text-2xl font-serif text-white">Order Simulated!</h3>
-          <p class="text-xs text-[#e5e0d8]/60 leading-relaxed">
-            As a student Front End assignment sandbox, no financial details were processed. Your cart has been dispatched to simulated fulfillment.
-          </p>
-        </div>
-        
-        <div class="p-4 bg-white/5 border border-white/10 rounded-xl space-y-2 text-left font-mono text-[11px]">
-          <div class="flex justify-between text-white/40">
-            <span>Reference ID</span>
-            <span class="text-white" id="modal-ref">BB-742-8902</span>
-          </div>
-          <div class="flex justify-between text-white/40">
-            <span>Amount paid</span>
-            <span class="text-emerald-400 font-bold" id="modal-amount">MK 0.00</span>
-          </div>
-          <div class="flex justify-between text-white/40">
-            <span>Delivery Type</span>
-            <span class="text-[#e5e0d8]">Carbon Neutral</span>
-          </div>
-        </div>
-
-        <button onclick="closeCheckoutModal()" class="w-full py-3 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-colors cursor-pointer rounded-xl">
-          Return To Store
-        </button>
-      </div>
     </div>
 
-    <!-- Shared Cart script -->
-    <script type="module" src="/src/cart.ts"></script>
+    <!-- Header -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Shopping Cart</h1>
+            <p>Review your items and proceed to checkout</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section>
+            <h2>Your Shopping Cart</h2>
+            <div id="cartItems">
+                <p>Your cart is empty. <a href="coffee.html">Continue shopping</a></p>
+            </div>
+        </section>
+
+        <!-- Continue Shopping Section -->
+        <section>
+            <h2>Continue Shopping</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Coffee Blends</h3>
+                    <p>Explore our premium collection of single-origin and specialty roasts from around the world.</p>
+                    <a href="coffee.html" class="button">View Coffee Catalog</a>
+                </div>
+                <div class="card">
+                    <h3>Brewing Equipment</h3>
+                    <p>Discover the perfect brewing equipment to extract the best flavors from your coffee.</p>
+                    <a href="gear.html" class="button">View Equipment</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="application-footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Bean Boutique</h4>
+                <p>Serving the sustainable micro-lot community since 2018. Meticulously sourcing organic direct-trade harvests.</p>
+                <p><small>&copy; 2026 Bean Boutique Coffee Shop Ltd.</small></p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Physical Campus</h4>
+                <p><strong>Location:</strong> Plot 10, Victoria Avenue, Blantyre, Malawi</p>
+                <p><strong>Hours:</strong> Daily 7:00 AM - 9:00 PM</p>
+                <p><strong>Compliance:</strong> GDPR Article 15 Sandbox Mode</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="coffee.html">Coffee Catalog</a></li>
+                    <li><a href="gear.html">Brewing Gear</a></li>
+                    <li><a href="workshops.html">Workshops</a></li>
+                    <li><a href="subscriptions.html">Subscriptions</a></li>
+                    <li><a href="privacy.html">Privacy Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Academic Submission</h4>
+                <p>NCC Education Front End Web Development Assignment Prototype. Built in full compliance with assignment guidelines.</p>
+                <a href="privacy.html">Review Privacy & Cookie Settings →</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
     <script>
-      let activeDiscountPercent = 0;
-      let activePromoCode = "";
-
-      document.addEventListener('DOMContentLoaded', () => {
-        renderCart();
-      });
-
-      function renderCart() {
-        const cart = JSON.parse(localStorage.getItem('bb-cart') || '[]');
-        const listPanel = document.getElementById('cart-items-panel');
-        const container = document.getElementById('cart-container');
-        const emptyState = document.getElementById('empty-state');
-
-        if (cart.length === 0) {
-          container.classList.add('hidden');
-          emptyState.classList.remove('hidden');
-          return;
-        }
-
-        container.classList.remove('hidden');
-        emptyState.classList.add('hidden');
-
-        listPanel.innerHTML = '';
-        let subtotal = 0;
-
-        cart.forEach((item, idx) => {
-          subtotal += item.price * item.quantity;
-
-          const itemRow = document.createElement('div');
-          itemRow.className = "bg-[#0c0c0c] border border-white/5 p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4";
-          itemRow.innerHTML = `
-            <div class="space-y-1">
-              <span class="text-[9px] font-mono text-emerald-400 uppercase tracking-widest">${item.category || 'Product'}</span>
-              <h4 class="text-lg font-serif text-white">${item.name}</h4>
-              <p class="text-xs text-white/40 font-mono">MK ${item.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} per unit</p>
-            </div>
-            
-            <div class="flex items-center gap-6 w-full sm:w-auto justify-between sm:justify-end">
-              <!-- Quantity adjustment -->
-              <div class="flex items-center gap-3 border border-white/10 p-1 bg-[#121212] rounded-lg font-mono text-xs">
-                <button onclick="adjustQuantity('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center hover:bg-white/5 text-white/60 hover:text-white transition-colors cursor-pointer rounded">-</button>
-                <span class="w-4 text-center font-bold">${item.quantity}</span>
-                <button onclick="adjustQuantity('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center hover:bg-white/5 text-white/60 hover:text-white transition-colors cursor-pointer rounded">+</button>
-              </div>
-
-              <div class="flex items-center gap-4">
-                <span class="text-sm font-mono font-bold text-white">MK ${(item.price * item.quantity).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                <button onclick="deleteItem('${item.id}')" class="p-2 text-white/30 hover:text-rose-400 transition-colors cursor-pointer" title="Remove item">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                </button>
-              </div>
-            </div>
-          `;
-          listPanel.appendChild(itemRow);
+        // Display cart items when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCartItems();
         });
-
-        // Calculate final totals
-        calculateTotals(subtotal);
-      }
-
-      function adjustQuantity(id, amount) {
-        const cart = JSON.parse(localStorage.getItem('bb-cart') || '[]');
-        const item = cart.find(i => i.id === id);
-        if (item) {
-          item.quantity += amount;
-          if (item.quantity <= 0) {
-            deleteItem(id);
-            return;
-          }
-          localStorage.setItem('bb-cart', JSON.stringify(cart));
-          renderCart();
-          
-          // Trigger badge update
-          import('/src/cart.ts').then(mod => {
-            mod.updateCartBadge();
-          });
-        }
-      }
-
-      function deleteItem(id) {
-        let cart = JSON.parse(localStorage.getItem('bb-cart') || '[]');
-        cart = cart.filter(i => i.id !== id);
-        localStorage.setItem('bb-cart', JSON.stringify(cart));
-        renderCart();
-
-        // Trigger badge update
-        import('/src/cart.ts').then(mod => {
-          mod.updateCartBadge();
-        });
-      }
-
-      function calculateTotals(subtotal) {
-        const discountRow = document.getElementById('promo-row');
-        const activePromoLabel = document.getElementById('active-promo-code');
-        const summaryDiscount = document.getElementById('summary-discount');
-        const summarySubtotal = document.getElementById('summary-subtotal');
-        const summaryTotal = document.getElementById('summary-total');
-
-        summarySubtotal.textContent = `MK ${subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-        let discount = 0;
-        if (activeDiscountPercent > 0) {
-          discount = subtotal * activeDiscountPercent;
-          discountRow.classList.remove('hidden');
-          activePromoLabel.textContent = activePromoCode;
-          summaryDiscount.textContent = `-MK ${discount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        } else {
-          discountRow.classList.add('hidden');
-        }
-
-        const total = Math.max(0, subtotal - discount);
-        summaryTotal.textContent = `MK ${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
-
-      function applyPromoCode() {
-        const input = document.getElementById('promo-input').value.trim().toUpperCase();
-        const success = document.getElementById('promo-success');
-        const error = document.getElementById('promo-error');
-
-        success.classList.add('hidden');
-        error.classList.add('hidden');
-
-        if (input === 'SENSE10') {
-          activeDiscountPercent = 0.10;
-          activePromoCode = 'SENSE10';
-          success.classList.remove('hidden');
-        } else if (input === 'ORGANIC15') {
-          activeDiscountPercent = 0.15;
-          activePromoCode = 'ORGANIC15';
-          success.classList.remove('hidden');
-        } else {
-          activeDiscountPercent = 0;
-          activePromoCode = '';
-          error.classList.remove('hidden');
-        }
-
-        const cart = JSON.parse(localStorage.getItem('bb-cart') || '[]');
-        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        calculateTotals(subtotal);
-      }
-
-      function openCheckoutModal() {
-        const modal = document.getElementById('checkout-modal');
-        const modalAmount = document.getElementById('modal-amount');
-        const totalText = document.getElementById('summary-total').textContent;
-        const modalRef = document.getElementById('modal-ref');
-
-        modalRef.textContent = `BB-${Math.floor(100 + Math.random() * 900)}-${Math.floor(1000 + Math.random() * 9000)}`;
-        modalAmount.textContent = totalText;
-        modal.classList.remove('hidden');
-      }
-
-      function closeCheckoutModal() {
-        const modal = document.getElementById('checkout-modal');
-        modal.classList.add('hidden');
-
-        // Clear Cart
-        localStorage.removeItem('bb-cart');
-        renderCart();
-
-        // Trigger badge update
-        import('/src/cart.ts').then(mod => {
-          mod.updateCartBadge();
-        });
-      }
     </script>
-  </body>
+</body>
 </html>

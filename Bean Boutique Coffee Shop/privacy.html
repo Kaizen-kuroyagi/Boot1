@@ -1,251 +1,283 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy Guard — Bean Boutique</title>
-    <!-- Premium Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/src/index.css" />
-  </head>
-  <body class="bg-[#0a0a0a] text-[#e5e0d8] font-sans antialiased selection:bg-white/15 selection:text-white">
-    
-    <!-- Top Navigation Bar -->
-    <nav class="h-20 flex items-center justify-between px-8 border-b border-white/10 shrink-0 bg-[#0a0a0a] sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
-      <div class="flex items-center gap-12">
-        <a href="index.html" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-[#e5e0d8] text-[#0a0a0a] flex items-center justify-center shadow-md transition-transform group-hover:scale-105">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14Z"/><path d="M18 8h1a4 4 0 0 1 0 8h-1"/></svg>
-          </div>
-          <div>
-            <span class="font-serif text-lg font-bold tracking-tight text-[#e5e0d8] block">Bean Boutique</span>
-            <span class="text-[10px] font-mono tracking-widest text-[#e5e0d8]/40 block uppercase">Roastery & Labs</span>
-          </div>
-        </a>
-        <div class="hidden lg:flex gap-8 text-[11px] uppercase tracking-widest text-white/40 font-mono font-medium">
-          <a href="index.html" class="hover:text-white transition-colors">Home</a>
-          <a href="coffee.html" class="hover:text-white transition-colors">Coffee Blends</a>
-          <a href="gear.html" class="hover:text-white transition-colors">Brewing Gear</a>
-          <a href="workshops.html" class="hover:text-white transition-colors">Workshops</a>
-          <a href="subscriptions.html" class="hover:text-white transition-colors">Subscriptions</a>
-          <a href="privacy.html" class="text-[#e5e0d8] border-b border-[#e5e0d8]/60 pb-1 hover:text-white transition-colors">Privacy Center</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy & Security - Bean Boutique</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Bean Boutique</h1>
+                <p class="tagline">Specialty Coffee Roastery</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html">Coffee Blends</a></li>
+                <li><a href="gear.html">Brewing Gear</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+                <li><a href="subscriptions.html">Subscriptions</a></li>
+                <li><a href="privacy.html" class="active">Privacy</a></li>
+                <li><a href="cart.html" class="cart-link">Cart</a></li>
+            </ul>
         </div>
-      </div>
-      <div class="flex items-center gap-6">
-        <div class="hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-tighter bg-white/5 px-3 py-1.5 border border-white/10 rounded-lg">
-          <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
-          Ethical Mode: Active
-        </div>
-        <a href="cart.html" class="relative p-2.5 rounded-full border border-white/20 bg-[#121212] hover:bg-white/5 transition-colors flex items-center justify-center text-white/80" id="cart-btn" title="View Shopping Cart">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span id="cart-badge" class="absolute -top-1 -right-1 bg-emerald-500 text-black text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center hidden">0</span>
-        </a>
-      </div>
     </nav>
 
+    <!-- Modal Popup -->
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Welcome to Bean Boutique!</h2>
+            <p>Subscribe to our newsletter and get <strong>10% off</strong> your first purchase</p>
+            <form id="newsletterForm">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Claim Discount</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Privacy & Security</h1>
+            <p>Your trust and data protection are our top priorities</p>
+        </div>
+    </header>
+
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      
-      <!-- Stage Header -->
-      <div class="mb-12">
-        <span class="text-[10px] uppercase tracking-[0.3em] text-white/40 block mb-2 font-mono">Article 15 Compliance</span>
-        <h1 class="text-4xl font-serif font-light text-white tracking-tight">GDPR & Sandbox Settings</h1>
-      </div>
+    <main class="container">
+        <!-- Privacy Policy Section -->
+        <section>
+            <h2>Privacy Policy</h2>
+            
+            <h3>1. Introduction</h3>
+            <p>Bean Boutique Coffee Shop ("we," "our," or "us") is committed to protecting your privacy and ensuring you have a positive experience on our website. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.</p>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <!-- Left Panel: Data Rights -->
-        <section class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between">
-          <div>
-            <h2 class="text-[10px] uppercase tracking-[0.3em] text-white/40 mb-6 font-mono">Data Rights Management</h2>
-            <p class="text-xs text-[#e5e0d8]/60 leading-relaxed mb-6">
-              Under General Data Protection Regulation (GDPR) Article 15, you maintain complete ownership over any cookies or active local storage cache generated on this domain.
+            <h3>2. Information We Collect</h3>
+            <p>We collect information you voluntarily provide, including:</p>
+            <ul>
+                <li>Personal identification information (name, email address, mailing address, phone number)</li>
+                <li>Payment information when you make a purchase</li>
+                <li>Preferences and interests related to coffee products</li>
+                <li>Information from workshop registrations and event participation</li>
+            </ul>
+            <p>We also collect automatic information through cookies and similar technologies, including your IP address, browser type, pages visited, and time spent on our site.</p>
+
+            <h3>3. How We Use Your Information</h3>
+            <p>We use the information we collect for:</p>
+            <ul>
+                <li>Processing and fulfilling your orders</li>
+                <li>Sending order confirmations and shipping notifications</li>
+                <li>Responding to your inquiries and customer service requests</li>
+                <li>Personalizing your website experience</li>
+                <li>Sending marketing communications (only with your consent)</li>
+                <li>Conducting research and analytics</li>
+                <li>Improving our website, products, and services</li>
+                <li>Detecting fraud and preventing unauthorized access</li>
+            </ul>
+
+            <h3>4. Data Protection & Security</h3>
+            <p>We implement comprehensive security measures to protect your personal information:</p>
+            <ul>
+                <li>SSL encryption for all data transmissions</li>
+                <li>Secure payment processing through PCI-DSS compliant systems</li>
+                <li>Regular security audits and updates</li>
+                <li>Access controls limiting employee access to personal data</li>
+                <li>Secure data backup procedures</li>
+            </ul>
+            <p>While we strive to protect your information, no method of internet transmission is 100% secure. We encourage you to use strong passwords and secure connections.</p>
+
+            <h3>5. Your Rights Under GDPR</h3>
+            <p>If you are located in the European Union, you have the following rights under the General Data Protection Regulation (GDPR):</p>
+            <ul>
+                <li><strong>Right of Access:</strong> Request a copy of your personal data</li>
+                <li><strong>Right to Rectification:</strong> Correct inaccurate or incomplete information</li>
+                <li><strong>Right to Erasure:</strong> Request deletion of your data ("right to be forgotten")</li>
+                <li><strong>Right to Restrict Processing:</strong> Limit how we use your data</li>
+                <li><strong>Right to Data Portability:</strong> Receive your data in a portable format</li>
+                <li><strong>Right to Object:</strong> Opt-out of marketing communications</li>
+                <li><strong>Rights Related to Automated Processing:</strong> Request human review of automated decisions</li>
+            </ul>
+
+            <h3>6. Data Retention</h3>
+            <p>We retain personal information for as long as necessary to provide our services and fulfill legal obligations. You can request deletion of your data at any time, subject to legal requirements.</p>
+
+            <h3>7. Cookies & Tracking</h3>
+            <p>Our website uses cookies to enhance your experience. Types of cookies we use include:</p>
+            <ul>
+                <li><strong>Essential Cookies:</strong> Required for website functionality</li>
+                <li><strong>Preference Cookies:</strong> Remember your choices and settings</li>
+                <li><strong>Analytics Cookies:</strong> Help us understand how you use our site</li>
+                <li><strong>Marketing Cookies:</strong> Track your behavior for personalized advertising</li>
+            </ul>
+            <p>You can control cookies through your browser settings. Disabling cookies may affect website functionality.</p>
+
+            <h3>8. Third-Party Sharing</h3>
+            <p>We do not sell or rent your personal information to third parties. We may share your information with:</p>
+            <ul>
+                <li>Payment processors and financial institutions</li>
+                <li>Shipping and delivery partners</li>
+                <li>Service providers who assist in operating our website</li>
+                <li>Law enforcement when required by law</li>
+            </ul>
+            <p>All third parties are contractually obligated to maintain your privacy and security.</p>
+
+            <h3>9. Contact Us About Privacy</h3>
+            <p>If you have questions about this Privacy Policy or want to exercise your privacy rights, please contact us at:</p>
+            <p>
+                <strong>Email:</strong> privacy@beanboutique.com<br>
+                <strong>Mailing Address:</strong> Plot 10, Victoria Avenue, Blantyre, Malawi<br>
+                <strong>Phone:</strong> Available during business hours (7:00 AM - 9:00 PM, Daily)
             </p>
-            <div class="space-y-4">
-              <!-- Export trigger -->
-              <button onclick="exportData()" class="w-full py-3 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200 cursor-pointer">
-                Export My Data (JSON)
-              </button>
-              <!-- Clear trigger -->
-              <button onclick="eraseData()" class="w-full py-3 border border-red-500/30 hover:bg-red-500/10 text-red-400 font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200 cursor-pointer">
-                Erase All Cache / Reset
-              </button>
-            </div>
-          </div>
-          
-          <div class="mt-12 pt-6 border-t border-white/5 text-[10px] font-mono text-white/30 leading-relaxed">
-            Note: All sandbox state on this application resides strictly inside client-side localStorage. No data is synchronized to a remote cloud datastore.
-          </div>
+
+            <h3>10. Policy Updates</h3>
+            <p>We may update this Privacy Policy periodically. Changes will be effective immediately upon posting to our website. Your continued use of our site indicates your acceptance of the updated policy.</p>
         </section>
 
-        <!-- Center Panel: Consent Configuration -->
-        <section class="lg:col-span-2 bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-end mb-8">
-              <h2 class="text-2xl font-light font-serif tracking-tight text-white">Active Consents</h2>
-              <div class="text-[9px] uppercase tracking-widest text-white/40 font-mono">Preferences</div>
+        <!-- Security Widget -->
+        <section style="background: linear-gradient(135deg, rgba(34,197,94,0.1), rgba(34,197,94,0.05)); border: 2px solid rgba(34,197,94,0.3);">
+            <h2 style="color: #22c55e;">🔒 Security Assurances</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Data Protection Standards</h3>
+                    <ul>
+                        <li>✓ GDPR Compliant</li>
+                        <li>✓ SSL/TLS Encryption</li>
+                        <li>✓ PCI-DSS Certified Payments</li>
+                        <li>✓ ISO 27001 Information Security</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Your Control & Rights</h3>
+                    <ul>
+                        <li>✓ Access Your Data Anytime</li>
+                        <li>✓ Download Your Information</li>
+                        <li>✓ Delete Your Account</li>
+                        <li>✓ Opt-Out of Marketing</li>
+                    </ul>
+                </div>
             </div>
-
-            <!-- Toggle items -->
-            <div class="space-y-6">
-              <div class="p-5 bg-white/5 border border-white/10 rounded-xl flex items-start justify-between gap-6">
-                <div>
-                  <h4 class="text-sm font-semibold text-white font-serif mb-1">Functional Cart Cookies</h4>
-                  <p class="text-xs text-[#e5e0d8]/50 leading-relaxed">
-                    Saves your chosen coffee blends, brewing gear, and selected quantities inside the local session cache so they persist across navigation pages.
-                  </p>
-                </div>
-                <input type="checkbox" checked disabled class="h-4 w-4 accent-emerald-500 rounded border-white/15 bg-white/5 mt-1 cursor-not-allowed" />
-              </div>
-
-              <div class="p-5 bg-white/5 border border-white/10 rounded-xl flex items-start justify-between gap-6">
-                <div>
-                  <h4 class="text-sm font-semibold text-white font-serif mb-1">Theme & Configuration Preference</h4>
-                  <p class="text-xs text-[#e5e0d8]/50 leading-relaxed">
-                    Stores details regarding the active color setting (Sophisticated Dark theme presets) to preserve eye safety configurations.
-                  </p>
-                </div>
-                <input type="checkbox" id="consent-theme" onchange="toggleConsent('theme')" class="h-4 w-4 accent-emerald-500 rounded border-white/15 bg-white/5 mt-1 cursor-pointer" />
-              </div>
-
-              <div class="p-5 bg-white/5 border border-white/10 rounded-xl flex items-start justify-between gap-6">
-                <div>
-                  <h4 class="text-sm font-semibold text-white font-serif mb-1">Ethical Performance Metrics</h4>
-                  <p class="text-xs text-[#e5e0d8]/50 leading-relaxed">
-                    Generates diagnostic anonymous telemetry (navigation timing and load statistics) to optimize performance for the assignment evaluation.
-                  </p>
-                </div>
-                <input type="checkbox" id="consent-metrics" onchange="toggleConsent('metrics')" class="h-4 w-4 accent-emerald-500 rounded border-white/15 bg-white/5 mt-1 cursor-pointer" />
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-8 p-4 bg-emerald-500/10 border border-emerald-500/20 text-xs text-center rounded-xl" id="sandbox-alert">
-            <span class="text-emerald-400 font-bold block mb-0.5">Article 15 sandbox active.</span>
-            <span class="text-white/50">Wiping data will instantly restore the application's clean default state.</span>
-          </div>
+            <p style="margin-top: 2rem; color: rgba(34,197,94,0.8);"><strong>Bean Boutique maintains the highest standards of data protection and user privacy. We are transparent about how we collect, use, and protect your information.</strong></p>
         </section>
-      </div>
+
+        <!-- Cookie Settings -->
+        <section>
+            <h2>Cookie Preferences</h2>
+            <form style="max-width: 600px;">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                        <input type="checkbox" name="essential" checked disabled style="width: 20px; height: 20px;">
+                        <span>
+                            <strong>Essential Cookies (Required)</strong><br>
+                            <small style="color: rgba(229,224,216,0.6);">Necessary for website functionality and security</small>
+                        </span>
+                    </label>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                        <input type="checkbox" name="preference" style="width: 20px; height: 20px;">
+                        <span>
+                            <strong>Preference Cookies</strong><br>
+                            <small style="color: rgba(229,224,216,0.6);">Remember your choices and settings</small>
+                        </span>
+                    </label>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                        <input type="checkbox" name="analytics" style="width: 20px; height: 20px;">
+                        <span>
+                            <strong>Analytics Cookies</strong><br>
+                            <small style="color: rgba(229,224,216,0.6);">Help us improve the website experience</small>
+                        </span>
+                    </label>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: flex; align-items: center; gap: 1rem; cursor: pointer;">
+                        <input type="checkbox" name="marketing" style="width: 20px; height: 20px;">
+                        <span>
+                            <strong>Marketing Cookies</strong><br>
+                            <small style="color: rgba(229,224,216,0.6);">Enable personalized advertising and content</small>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="button">Save Preferences</button>
+                <button type="button" class="button button-secondary" style="margin-left: 1rem;">Reject All Optional</button>
+            </form>
+        </section>
+
+        <!-- Data Subject Rights -->
+        <section>
+            <h2>Data Subject Access Requests</h2>
+            <p>Under GDPR and similar privacy laws, you have the right to submit a Data Subject Access Request (DSAR) to receive information about how we process your personal data.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Submit a DSAR</h3>
+                    <p>To request your personal data, send an email to privacy@beanboutique.com with:</p>
+                    <ul>
+                        <li>Your full name</li>
+                        <li>Email address associated with your account</li>
+                        <li>Specific data you're requesting</li>
+                    </ul>
+                    <p><strong>Response time:</strong> 30 days</p>
+                </div>
+                <div class="card">
+                    <h3>Delete Your Account</h3>
+                    <p>To permanently delete your account and personal data:</p>
+                    <ul>
+                        <li>Log into your account</li>
+                        <li>Go to Account Settings</li>
+                        <li>Click "Delete Account"</li>
+                        <li>Confirm deletion</li>
+                    </ul>
+                    <p><strong>Processing time:</strong> 7-14 days</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Structured Footer -->
-    <footer class="bg-[#050505] text-[#e5e0d8] border-t border-white/10 py-12 px-8 mt-16" id="application-footer">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-        <!-- Brand Column -->
-        <div class="space-y-4">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-[#e5e0d8] text-[#0a0a0a] flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14Z"/><path d="M18 8h1a4 4 0 0 1 0 8h-1"/></svg>
+    <!-- Footer -->
+    <footer id="application-footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Bean Boutique</h4>
+                <p>Serving the sustainable micro-lot community since 2018. Meticulously sourcing organic direct-trade harvests.</p>
+                <p><small>&copy; 2026 Bean Boutique Coffee Shop Ltd.</small></p>
             </div>
-            <span class="font-serif text-base font-bold tracking-tight text-white">Bean Boutique</span>
-          </div>
-          <p class="text-white/40 text-xs leading-relaxed">
-            Serving the sustainable micro-lot community since 2018. Meticulously sourcing organic direct-trade harvests.
-          </p>
-          <span class="text-[10px] font-mono text-white/20 block">
-            © 2026 Bean Boutique Coffee Shop Ltd.
-          </span>
-        </div>
 
-        <!-- Business Info Column -->
-        <div class="space-y-3.5">
-          <h4 class="text-xs font-bold uppercase font-mono tracking-widest text-[#e5e0d8]/60">Physical Campus</h4>
-          <div class="space-y-2 text-xs text-white/50 font-medium">
-            <p class="flex items-start gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/30 shrink-0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Plot 10, Victoria Avenue, Blantyre, Malawi</span>
-            </p>
-            <p class="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/30 shrink-0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>Daily: 7:00 AM - 9:00 PM</span>
-            </p>
-            <p class="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/30 shrink-0"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>GDPR Article 15 Sandbox Mode</span>
-            </p>
-          </div>
-        </div>
+            <div class="footer-column">
+                <h4>Physical Campus</h4>
+                <p><strong>Location:</strong> Plot 10, Victoria Avenue, Blantyre, Malawi</p>
+                <p><strong>Hours:</strong> Daily 7:00 AM - 9:00 PM</p>
+                <p><strong>Compliance:</strong> GDPR Article 15 Sandbox Mode</p>
+            </div>
 
-        <!-- Quick Nav Links -->
-        <div class="space-y-3.5 col-span-1">
-          <h4 class="text-xs font-bold uppercase font-mono tracking-widest text-[#e5e0d8]/60">Quick Navigation</h4>
-          <div class="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs text-white/40 font-semibold font-mono">
-            <a href="index.html" class="hover:text-white text-left">Home</a>
-            <a href="coffee.html" class="hover:text-white text-left">Coffee Catalog</a>
-            <a href="gear.html" class="hover:text-white text-left">Brewing Gear</a>
-            <a href="workshops.html" class="hover:text-white text-left">Workshops</a>
-            <a href="subscriptions.html" class="hover:text-white text-left">Subscriptions</a>
-            <a href="privacy.html" class="hover:text-white text-left">Privacy Center</a>
-          </div>
-        </div>
+            <div class="footer-column">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="coffee.html">Coffee Catalog</a></li>
+                    <li><a href="gear.html">Brewing Gear</a></li>
+                    <li><a href="workshops.html">Workshops</a></li>
+                    <li><a href="subscriptions.html">Subscriptions</a></li>
+                    <li><a href="privacy.html">Privacy Center</a></li>
+                </ul>
+            </div>
 
-        <!-- Academic Notes & Legal Column -->
-        <div class="space-y-3.5">
-          <h4 class="text-xs font-bold uppercase font-mono tracking-widest text-[#e5e0d8]/60">Academic Submission</h4>
-          <p class="text-white/40 text-[10px] leading-relaxed">
-            NCC Education Front End Web Development Assignment Prototype. Built in full compliance with the core scenario guidelines and plagiarism regulations.
-          </p>
-          <a href="privacy.html" class="text-[10px] font-bold text-[#e5e0d8] hover:text-white font-mono flex items-center gap-1">
-            <span>Review Privacy & Cookie Settings</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
+            <div class="footer-column">
+                <h4>Academic Submission</h4>
+                <p>NCC Education Front End Web Development Assignment Prototype. Built in full compliance with assignment guidelines.</p>
+                <a href="privacy.html">Review Privacy & Cookie Settings →</a>
+            </div>
         </div>
-      </div>
     </footer>
 
-    <!-- Shared Cart script -->
-    <script type="module" src="/src/cart.ts"></script>
-    <script>
-      // Load saved consents on DOM load
-      document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('consent-theme').checked = localStorage.getItem('consent-theme') !== 'false';
-        document.getElementById('consent-metrics').checked = localStorage.getItem('consent-metrics') !== 'false';
-      });
-
-      function toggleConsent(key) {
-        const val = document.getElementById(`consent-${key}`).checked;
-        localStorage.setItem(`consent-${key}`, val);
-        import('/src/cart.ts').then(mod => {
-          mod.showToast(`Updated privacy consent preferences.`);
-        });
-      }
-
-      function exportData() {
-        const data = {
-          domain: "beanboutique.labs",
-          timestamp: new Date().toISOString(),
-          cart: JSON.parse(localStorage.getItem('bb-cart') || '[]'),
-          promoCodes: JSON.parse(localStorage.getItem('bb-active-promos') || '[]'),
-          consents: {
-            theme: localStorage.getItem('consent-theme') !== 'false',
-            metrics: localStorage.getItem('consent-metrics') !== 'false'
-          }
-        };
-
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = "bean_boutique_sandbox_data.json";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-
-      function eraseData() {
-        localStorage.removeItem('bb-cart');
-        localStorage.removeItem('bb-active-promos');
-        localStorage.setItem('consent-theme', 'false');
-        localStorage.setItem('consent-metrics', 'false');
-        
-        import('/src/cart.ts').then(mod => {
-          mod.showToast(`Cache erased. Reloading browser...`);
-          setTimeout(() => {
-            window.location.reload();
-          }, 1500);
-        });
-      }
-    </script>
-  </body>
+    <script src="script.js"></script>
+</body>
 </html>
