@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee Catalog — Bean Boutique</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="bg-[#0a0a0a] text-[#e5e0d8] font-sans antialiased selection:bg-white/15 selection:text-white">
+    
+    <!-- Top Navigation Bar -->
+    <nav class="h-20 flex items-center justify-between px-8 border-b border-white/10 shrink-0 bg-[#0a0a0a] sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
+      <div class="flex items-center gap-12">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-[#e5e0d8] text-[#0a0a0a] flex items-center justify-center shadow-md transition-transform group-hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coffee"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14Z"/><path d="M18 8h1a4 4 0 0 1 0 8h-1"/></svg>
+          </div>
+          <div>
+            <span class="font-serif text-lg font-bold tracking-tight text-[#e5e0d8] block">Bean Boutique</span>
+            <span class="text-[10px] font-mono tracking-widest text-[#e5e0d8]/40 block uppercase">Roastery & Labs</span>
+          </div>
+        </a>
+        <div class="hidden lg:flex gap-8 text-[11px] uppercase tracking-widest text-white/40 font-mono font-medium">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="coffee.html" class="text-[#e5e0d8] border-b border-[#e5e0d8]/60 pb-1 hover:text-white transition-colors">Coffee Blends</a>
+          <a href="gear.html" class="hover:text-white transition-colors">Brewing Gear</a>
+          <a href="workshops.html" class="hover:text-white transition-colors">Workshops</a>
+          <a href="subscriptions.html" class="hover:text-white transition-colors">Subscriptions</a>
+          <a href="privacy.html" class="hover:text-white transition-colors">Privacy Center</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-tighter bg-white/5 px-3 py-1.5 border border-white/10 rounded-lg">
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+          Ethical Mode: Active
+        </div>
+        <a href="cart.html" class="relative p-2.5 rounded-full border border-white/20 bg-[#121212] hover:bg-white/5 transition-colors flex items-center justify-center text-white/80" id="cart-btn" title="View Shopping Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-emerald-500 text-black text-[9px] font-bold h-4 w-4 rounded-full flex items-center justify-center hidden">0</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      
+      <!-- Stage Header -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.3em] text-white/40 block mb-2 font-mono">Organic Sourcing</span>
+          <h1 class="text-4xl font-serif font-light text-white tracking-tight">Our Premium Roasts</h1>
+        </div>
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest border border-white/10 p-1 bg-[#0c0c0c] rounded-lg" id="filter-tabs">
+          <button onclick="filterCatalog('all')" id="btn-all" class="px-4 py-2 bg-white/10 text-white font-bold rounded transition-all cursor-pointer">All Blends</button>
+          <button onclick="filterCatalog('Single Origin')" id="btn-so" class="px-4 py-2 text-white/50 hover:text-white rounded transition-all cursor-pointer">Single Origin</button>
+          <button onclick="filterCatalog('Exclusive Blend')" id="btn-blend" class="px-4 py-2 text-white/50 hover:text-white rounded transition-all cursor-pointer">Blends</button>
+          <button onclick="filterCatalog('Special Roast')" id="btn-decaf" class="px-4 py-2 text-white/50 hover:text-white rounded transition-all cursor-pointer">Specials & Decafs</button>
+        </div>
+      </div>
+
+      <!-- Catalog Header Placeholder Banner -->
+      <div class="w-full h-48 bg-white/5 border border-white/10 rounded-2xl mb-12 overflow-hidden flex flex-col items-center justify-center p-6 text-center relative group">
+        <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/2 to-white/5 opacity-50"></div>
+        <svg class="w-10 h-10 text-white/20 mb-3 group-hover:text-white/30 transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <span class="text-[9px] font-mono uppercase tracking-[0.2em] text-white/40 block mb-1">Image Placeholder</span>
+        <span class="text-xs font-serif text-[#e5e0d8]/60 italic">Malawi Kwacha Premium Organic Selection — Handpicked Highlands Harvests</span>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="catalog-grid">
+        
+        <!-- Product 1 -->
+        <div class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-white/10" data-category="Single Origin">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-[9px] uppercase tracking-widest text-[#e5e0d8]/80 font-mono">Ethiopia • Washed</span>
+              <span class="text-xs font-mono text-emerald-500 font-semibold">In Stock</span>
+            </div>
+            <h3 class="text-xl font-serif text-white mb-2">Highland Mist</h3>
+            <p class="text-xs text-[#e5e0d8]/60 leading-relaxed mb-6">
+              Sourced from direct-trade organic high-altitude plots. Offers a delicate tea-like body, rich aromatic notes of wild jasmine, fresh lemon zest, and clean, lingering stone fruits.
+            </p>
+            <div class="space-y-2 mb-6">
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Roast Profile</span>
+                <span class="text-[#e5e0d8]/80">Light Roast</span>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Elevation</span>
+                <span class="text-[#e5e0d8]/80">1,950 - 2,100m</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="text-base font-mono font-bold text-white">MK 32,000.00</span>
+            <button data-add-cart data-id="highland-mist" data-name="Highland Mist" data-price="32000" data-category="Single Origin" class="px-4 py-2 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-white/10" data-category="Exclusive Blend">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-[9px] uppercase tracking-widest text-[#e5e0d8]/80 font-mono">Colombia & Sumatra</span>
+              <span class="text-xs font-mono text-emerald-500 font-semibold">In Stock</span>
+            </div>
+            <h3 class="text-xl font-serif text-white mb-2">Sovereign Espresso</h3>
+            <p class="text-xs text-[#e5e0d8]/60 leading-relaxed mb-6">
+              A bespoke medium-dark roast designed exclusively for deep sensory richness. Features a velvety mouthfeel, bold notes of toasted dark cocoa, sweet caramel, and dry mahogany wood.
+            </p>
+            <div class="space-y-2 mb-6">
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Roast Profile</span>
+                <span class="text-[#e5e0d8]/80">Medium-Dark Roast</span>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Formulation</span>
+                <span class="text-[#e5e0d8]/80">60% Colombian, 40% Sumatran</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="text-base font-mono font-bold text-white">MK 33,000.00</span>
+            <button data-add-cart data-id="sovereign-espresso" data-name="Sovereign Espresso" data-price="33000" data-category="Exclusive Blend" class="px-4 py-2 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-white/10" data-category="Exclusive Blend">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-[9px] uppercase tracking-widest text-[#e5e0d8]/80 font-mono">Brazil & El Salvador</span>
+              <span class="text-xs font-mono text-emerald-500 font-semibold">In Stock</span>
+            </div>
+            <h3 class="text-xl font-serif text-white mb-2">Golden Crema</h3>
+            <p class="text-xs text-[#e5e0d8]/60 leading-relaxed mb-6">
+              Balanced espresso blend yielding thick honeyed extraction layers. Displays pleasant tasting points of hazelnut praline, warm butterscotch syrup, and a soft vanilla pod complexity.
+            </p>
+            <div class="space-y-2 mb-6">
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Roast Profile</span>
+                <span class="text-[#e5e0d8]/80">Medium Roast</span>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Acidity Scale</span>
+                <span class="text-[#e5e0d8]/80">Gentle & Creamy</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="text-base font-mono font-bold text-white">MK 29,500.00</span>
+            <button data-add-cart data-id="golden-crema" data-name="Golden Crema" data-price="29500" data-category="Exclusive Blend" class="px-4 py-2 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-white/10" data-category="Special Roast">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-[9px] uppercase tracking-widest text-[#e5e0d8]/80 font-mono">Panama • Natural</span>
+              <span class="text-xs font-mono text-amber-500 font-semibold">Micro-batch Only</span>
+            </div>
+            <h3 class="text-xl font-serif text-white mb-2">Sun-Dried Geisha</h3>
+            <p class="text-xs text-[#e5e0d8]/60 leading-relaxed mb-6">
+              An incredibly rare, award-winning Panama Geisha harvest. Possesses sparkling floral aromas of peach blossom, wild red berries, dynamic jasmine tea, and bergamot citrus.
+            </p>
+            <div class="space-y-2 mb-6">
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Roast Profile</span>
+                <span class="text-[#e5e0d8]/80">Light Roast</span>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Status</span>
+                <span class="text-rose-500 font-bold">Limited Quantities</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="text-base font-mono font-bold text-white">MK 48,000.00</span>
+            <button data-add-cart data-id="sun-dried-geisha" data-name="Sun-Dried Geisha" data-price="48000" data-category="Special Roast" class="px-4 py-2 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-white/10" data-category="Single Origin">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-[9px] uppercase tracking-widest text-[#e5e0d8]/80 font-mono">Honduras • Mountain Water</span>
+              <span class="text-xs font-mono text-emerald-500 font-semibold">In Stock</span>
+            </div>
+            <h3 class="text-xl font-serif text-white mb-2">Lunar Decaf</h3>
+            <p class="text-xs text-[#e5e0d8]/60 leading-relaxed mb-6">
+              Pure mountain water-processed decaf of supreme sweet cleanliness. Retains beautiful native tasting parameters of juicy red apple slices, toasted brown sugars, and light milk chocolate.
+            </p>
+            <div class="space-y-2 mb-6">
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Roast Profile</span>
+                <span class="text-[#e5e0d8]/80">Medium-Light Roast</span>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Decaffeination</span>
+                <span class="text-[#e5e0d8]/80">100% Chemical-Free Water Process</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="text-base font-mono font-bold text-white">MK 34,000.00</span>
+            <button data-add-cart data-id="lunar-decaf" data-name="Lunar Decaf" data-price="34000" data-category="Single Origin" class="px-4 py-2 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="bg-[#0c0c0c] border border-white/5 p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-white/10" data-category="Special Roast">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="px-2.5 py-1 bg-white/5 border border-white/10 text-[9px] uppercase tracking-widest text-[#e5e0d8]/80 font-mono">India • Monsooned Malabar</span>
+              <span class="text-xs font-mono text-emerald-500 font-semibold">In Stock</span>
+            </div>
+            <h3 class="text-xl font-serif text-white mb-2">Monsoon Malabar</h3>
+            <p class="text-xs text-[#e5e0d8]/60 leading-relaxed mb-6">
+              Exposed to humid coastal monsoon winds for months, reducing acidity levels. Reveals incredibly unique spicy undertones, heavy rustic cedarwood, dried pipe tobacco, and moist earthy peat.
+            </p>
+            <div class="space-y-2 mb-6">
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Roast Profile</span>
+                <span class="text-[#e5e0d8]/80">Dark Roast</span>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono border-b border-white/5 pb-1">
+                <span class="text-white/40">Body</span>
+                <span class="text-[#e5e0d8]/80">Incredibly Heavy & Low Acid</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="text-base font-mono font-bold text-white">MK 35,000.00</span>
+            <button data-add-cart data-id="monsoon-malabar" data-name="Monsoon Malabar" data-price="35000" data-category="Special Roast" class="px-4 py-2 bg-[#e5e0d8] hover:bg-white text-black font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200">
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Structured Footer -->
+    <footer class="bg-[#050505] text-[#e5e0d8] border-t border-white/10 py-12 px-8 mt-16" id="application-footer">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-[#e5e0d8] text-[#0a0a0a] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14Z"/><path d="M18 8h1a4 4 0 0 1 0 8h-1"/></svg>
+            </div>
+            <span class="font-serif text-base font-bold tracking-tight text-white">Bean Boutique</span>
+          </div>
+          <p class="text-white/40 text-xs leading-relaxed">
+            Serving the sustainable micro-lot community since 2018. Meticulously sourcing organic direct-trade harvests.
+          </p>
+          <span class="text-[10px] font-mono text-white/20 block">
+            © 2026 Bean Boutique Coffee Shop Ltd.
+          </span>
+        </div>
+
+        <!-- Business Info Column -->
+        <div class="space-y-3.5">
+          <h4 class="text-xs font-bold uppercase font-mono tracking-widest text-[#e5e0d8]/60">Physical Campus</h4>
+          <div class="space-y-2 text-xs text-white/50 font-medium">
+            <p class="flex items-start gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/30 shrink-0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Plot 10, Victoria Avenue, Blantyre, Malawi</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/30 shrink-0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Daily: 7:00 AM - 9:00 PM</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white/30 shrink-0"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>GDPR Article 15 Sandbox Mode</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Nav Links -->
+        <div class="space-y-3.5 col-span-1">
+          <h4 class="text-xs font-bold uppercase font-mono tracking-widest text-[#e5e0d8]/60">Quick Navigation</h4>
+          <div class="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs text-white/40 font-semibold font-mono">
+            <a href="index.html" class="hover:text-white text-left">Home</a>
+            <a href="coffee.html" class="hover:text-white text-left">Coffee Catalog</a>
+            <a href="gear.html" class="hover:text-white text-left">Brewing Gear</a>
+            <a href="workshops.html" class="hover:text-white text-left">Workshops</a>
+            <a href="subscriptions.html" class="hover:text-white text-left">Subscriptions</a>
+            <a href="privacy.html" class="hover:text-white text-left">Privacy Center</a>
+          </div>
+        </div>
+
+        <!-- Academic Notes & Legal Column -->
+        <div class="space-y-3.5">
+          <h4 class="text-xs font-bold uppercase font-mono tracking-widest text-[#e5e0d8]/60">Academic Submission</h4>
+          <p class="text-white/40 text-[10px] leading-relaxed">
+            NCC Education Front End Web Development Assignment Prototype. Built in full compliance with the core scenario guidelines and plagiarism regulations.
+          </p>
+          <a href="privacy.html" class="text-[10px] font-bold text-[#e5e0d8] hover:text-white font-mono flex items-center gap-1">
+            <span>Review Privacy & Cookie Settings</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Vanilla Filtering and Shared Cart script -->
+    <script type="module" src="/src/cart.ts"></script>
+    <script>
+      function filterCatalog(category) {
+        const grid = document.getElementById('catalog-grid');
+        const items = grid.getElementsByTagName('div');
+        
+        // Update tab styling
+        const buttons = document.getElementById('filter-tabs').getElementsByTagName('button');
+        for (let btn of buttons) {
+          btn.className = "px-4 py-2 text-white/50 hover:text-white rounded transition-all cursor-pointer";
+        }
+        
+        if (category === 'all') {
+          document.getElementById('btn-all').className = "px-4 py-2 bg-white/10 text-white font-bold rounded transition-all cursor-pointer";
+        } else if (category === 'Single Origin') {
+          document.getElementById('btn-so').className = "px-4 py-2 bg-white/10 text-white font-bold rounded transition-all cursor-pointer";
+        } else if (category === 'Exclusive Blend') {
+          document.getElementById('btn-blend').className = "px-4 py-2 bg-white/10 text-white font-bold rounded transition-all cursor-pointer";
+        } else {
+          document.getElementById('btn-decaf').className = "px-4 py-2 bg-white/10 text-white font-bold rounded transition-all cursor-pointer";
+        }
+
+        // Loop cards and hide/show
+        const cards = grid.querySelectorAll('[data-category]');
+        cards.forEach(card => {
+          const itemCat = card.getAttribute('data-category');
+          if (category === 'all' || itemCat === category) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

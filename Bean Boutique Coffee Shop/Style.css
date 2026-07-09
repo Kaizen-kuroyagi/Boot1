@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom visual styles and scrollbar aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 224, 216, 0.15);
+  border-radius: 9999px;
+  border: 2px solid #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 224, 216, 0.3);
+}
+
+@layer base {
+  body {
+    background-color: #0a0a0a !important;
+    color: #e5e0d8 !important;
+    font-family: var(--font-sans);
+  }
+
+  /* Universal Dark Overrides for standard light classes */
+  .bg-white {
+    background-color: #0c0c0c !important;
+  }
+  
+  .bg-\[\#fdfbf7\] {
+    background-color: #0a0a0a !important;
+  }
+
+  .text-\[\#2c2520\] {
+    color: #e5e0d8 !important;
+  }
+
+  /* Deep panel backgrounds */
+  .bg-stone-50, 
+  .bg-stone-50\/50,
+  .bg-stone-100 {
+    background-color: #121212 !important;
+  }
+
+  .bg-stone-200 {
+    background-color: #1a1a1a !important;
+  }
+
+  .bg-amber-50,
+  .bg-amber-50\/50 {
+    background-color: #151515 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Subtle background overrides */
+  .bg-[#fcfaf5] {
+    background-color: #0c0c0c !important;
+  }
+
+  /* Interactive items & Promos */
+  .bg-amber-950 {
+    background-color: #151515 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  /* Border overrides to create thin, crisp glass-like borders */
+  .border-stone-200,
+  .border-stone-200\/80,
+  .border-stone-100,
+  .border-stone-300,
+  .border-stone-300\/60,
+  .border-stone-200\/60 {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Text Overrides to adapt soft-blends of Sophisticated Dark colors */
+  .text-stone-800,
+  .text-stone-900,
+  .text-stone-700 {
+    color: #e5e0d8 !important;
+  }
+
+  .text-stone-600,
+  .text-stone-500 {
+    color: rgba(229, 224, 216, 0.6) !important;
+  }
+
+  .text-stone-400,
+  .text-stone-300 {
+    color: rgba(229, 224, 216, 0.45) !important;
+  }
+
+  /* Amber highlights -> warm premium light sand or gold/brass */
+  .text-amber-800,
+  .text-amber-700,
+  .text-amber-900 {
+    color: #e5e0d8 !important;
+  }
+  
+  .text-amber-500 {
+    color: #e5e0d8 !important;
+  }
+
+  /* CTA / Active Action Buttons to Sophisticated Dark layout */
+  .bg-amber-800,
+  .bg-amber-700 {
+    background-color: #e5e0d8 !important;
+    color: #0a0a0a !important;
+    border-color: transparent !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease-in-out !important;
+  }
+
+  .bg-amber-800:hover,
+  .bg-amber-700:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Outline Buttons */
+  .border-amber-800,
+  .border-amber-700 {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #e5e0d8 !important;
+  }
+  
+  .border-amber-800:hover,
+  .border-amber-700:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+
+  /* Map Widget Specific Theme Adaptations */
+  #interactive-map-widget svg {
+    color: #1a1a1a !important; /* Road color */
+  }
+  #interactive-map-widget svg path[stroke="#fff"] {
+    stroke: #222222 !important; /* Road overlay */
+  }
+  #interactive-map-widget svg rect[fill="#e2e8f0"] {
+    fill: #151515 !important; /* Park zones */
+  }
+
+  /* Form Elements */
+  input, textarea, select {
+    background-color: #121212 !important;
+    color: #e5e0d8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+  }
+  
+  input:focus, textarea:focus, select:focus {
+    outline: none !important;
+    border-color: rgba(229, 224, 216, 0.4) !important;
+    box-shadow: 0 0 0 2px rgba(229, 224, 216, 0.08) !important;
+  }
+
+  /* Selection style */
+  ::selection {
+    background-color: rgba(229, 224, 216, 0.15) !important;
+    color: #ffffff !important;
+  }
+}
+
+/* Text highlighting style for the animated search functionality */
+.search-highlight {
+  background-color: rgba(229, 224, 216, 0.15);
+  border-bottom: 2px solid #e5e0d8;
+  font-weight: 500;
+  border-radius: 2px;
+}
+
