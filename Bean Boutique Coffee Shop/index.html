@@ -12,7 +12,7 @@
         <div class="nav-container">
             <div class="logo">
                 <h1>Bean Boutique</h1>
-                <p class="tagline">Specialty Coffee Roastery</p>
+                <p class="tagline">Coffee Shop</p>
             </div>
             <ul class="nav-links">
                 <li><a href="index.html" class="active">Home</a></li>
@@ -26,18 +26,6 @@
         </div>
     </nav>
 
-    <!-- Modal Popup for First-Time Visitors -->
-    <div id="welcomeModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close">&times;</span>
-            <h2>Welcome to Bean Boutique!</h2>
-            <p>Subscribe to our newsletter and get <strong>10% off</strong> your first purchase</p>
-            <form id="newsletterForm">
-                <input type="email" placeholder="Enter your email" required>
-                <button type="submit">Claim Discount</button>
-            </form>
-        </div>
-    </div>
 
     <!-- Header Section -->
     <header class="hero">
@@ -93,11 +81,11 @@
                         <div>
                             <h3>Pour-Over Mastery Workshop</h3>
                             <p>Join our expert coffee scientists in hands-on workshops. Learn sensory cupping, extraction science levels, and perfect pour-over techniques at our Blantyre campus.</p>
-                            <a href="workshops.html" class="button">Register For Labs</a>
+                            <a href="workshops.html" class="button">Labs</a>
                             <a href="workshops.html" class="button button-secondary" style="margin-left: 1rem;">View Seminar Schedules</a>
                         </div>
                         <div>
-                            <img src="src/b campus seminar.jpg" width="300" height="300" alt="Blantyre Campus Seminar" style="width: 100%; max-width: 300px; height: auto; border-radius: 8px; margin-top: 1rem;">
+                            <img src="src/Pour-Over Mastery.jpg" style="width: 100%; max-width: 300px; height: auto; border-radius: 8px; margin-top: 1rem;">
                         </div>
                     </div>
                 </article>
@@ -119,13 +107,10 @@
 
                 
                 <!-- Carousel Indicators -->
-                <div style="text-align: center; margin-top: 2rem; display: flex; justify-content: center; gap: 0.5rem;">
-                    <button class="carousel-dot active" data-slide="0" style="width: 12px; height: 12px; border-radius: 50%; background-color: #af7211b4; border: none; cursor: pointer;"></button>
-                    <button class="carousel-dot" data-slide="1" style="width: 12px; height: 12px; border-radius: 50%; background-color: rgba(229,224,216,0.3); border: none; cursor: pointer;"></button>
-                    <button class="carousel-dot" data-slide="2" style="width: 12px; height: 12px; border-radius: 50%; background-color: rgba(229,224,216,0.3); border: none; cursor: pointer;"></button>
-                <!-- Navigation Buttons -->
-                <button id="carouselPrev" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background-color: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: #af7211b4; padding: 0.75rem 1rem; border-radius: 4px; cursor: pointer; z-index: 10;">← Previous</button>
-                <button id="carouselNext" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background-color: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: #af7211b4; padding: 0.75rem 1rem; border-radius: 4px; cursor: pointer; z-index: 10;">Next →</button>
+                <div style="text-align: justify; margin-top: 2rem; display: flex; justify-content: center; gap: 0.5rem;">
+                    <!-- Navigation Buttons -->
+                    <button id="carouselPrev" style="position: sticky; left: 10px; top: 100%; transform: translateY(-50%); background-color: rgba(255,255,255,0.2); border: 1px solid #af7211b4; color: #af7211b4; padding: 0.75rem 1rem; border-radius: 4px; cursor: pointer; z-index: 10;">← Previous</button>
+                    <button id="carouselNext" style="position: sticky; right: 10px; top: 100%; transform: translateY(-50%); background-color: rgba(255,255,255,0.2); border: 1px solid #af7211b4; color: #af7211b4; padding: 0.75rem 1rem; border-radius: 4px; cursor: pointer; z-index: 10;">Next →</button>
 
                 </div>
             </div>
@@ -184,7 +169,7 @@
         <div class="footer-content">
             <div class="footer-column">
                 <h4>Bean Boutique</h4>
-                <p>Serving the sustainable micro-lot community since 2018. Meticulously sourcing organic direct-trade harvests.</p>
+                <p>Meticulously sourcing organic harvests.</p>
                 <p><small>&copy; 2026 Bean Boutique Coffee Shop Ltd.</small></p>
             </div>
 
@@ -192,7 +177,6 @@
                 <h4>Physical Campus</h4>
                 <p><strong>Location:</strong> Plot 10, Victoria Avenue, Blantyre, Malawi</p>
                 <p><strong>Hours:</strong> Daily 7:00 AM - 9:00 PM</p>
-                <p><strong>Compliance:</strong> GDPR Article 15 Sandbox Mode</p>
             </div>
 
             <div class="footer-column">
@@ -209,7 +193,7 @@
 
             <div class="footer-column">
                 <h4>Brewers Code of Conduct</h4>
-                <p>NCC Education Front End Web Development Assignment Prototype. Built in full compliance with assignment guidelines.</p>
+                <p>NCC Education Front End Web Development Assignment Prototype.</p>
                 <a href="privacy.html">Review Privacy & Cookie Settings →</a>
             </div>
         </div>
@@ -220,17 +204,15 @@
         // Carousel functionality
         let currentSlide = 0;
         const slides = document.querySelectorAll('.carousel-slide');
-        const dots = document.querySelectorAll('.carousel-dot');
-
         function showSlide(n) {
             slides.forEach(slide => slide.style.display = 'none');
-            dots.forEach(dot => dot.style.backgroundColor = 'rgba(229,224,216,0.3)');
+            
             
             if (n >= slides.length) currentSlide = 0;
             if (n < 0) currentSlide = slides.length - 1;
             
             slides[currentSlide].style.display = 'block';
-            dots[currentSlide].style.backgroundColor = '#e5e0d8';
+           
         }
 
         document.getElementById('carouselPrev').addEventListener('click', () => {
@@ -242,13 +224,7 @@
             currentSlide++;
             showSlide(currentSlide);
         });
-
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                currentSlide = index;
-                showSlide(currentSlide);
-            });
-        });
-    </script>
+  
+        </script>
 </body>
 </html>
